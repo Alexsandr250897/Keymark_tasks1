@@ -1,0 +1,34 @@
+API предоставляет CRUD‑операции для работы с задачами.
+Эндпоинты:
+GET '/tasks' - получить список задач
+POST '/tasks'- создать новую задачу
+PUT '/tasks/{id}' - обновить задачу по ID
+DELETE '/tasks/{id}' - удалить задачу то ID
+
+Данные хранятся в памяти в виде словаря согласно ТЗ
+Запуск проекта :
+1 установка зависимостей : poetry install
+2 Запуск сервера : poetry run uvicorn main:app --reload
+API будет доступно по адресу : http://127.0.0.1:8000
+Документация Swagger : http://127.0.0.1:8000/docs
+Запуск тестов :
+poetry run pytest -q
+
+Проверка эндпоинтов через Postman:
+Создать задачу POST /tasks
+{
+  "title": "My first task",
+  "description": "Some text",
+  "done": false
+}
+Получить список задач GET /tasks
+Обновить задачу: PUT /tasks/1
+{
+  "title": "Updated title",
+  "description": "Updated text",
+  "done": true
+}
+Удалить задачу : DELETE /tasks/1
+
+
+
